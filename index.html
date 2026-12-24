@@ -472,7 +472,7 @@ function applicationDocument(a){
  ${fieldRows}
  <div class="signatures"><span>অভিভাবকের স্বাক্ষর</span><span>আবেদনকারীর স্বাক্ষর</span><span>পরিচালকের স্বাক্ষর</span></div>
  <div class="foot"> ${esc(data.name)} — ${esc(data.address)}</div>
- </div></div><script src="assets/swapnanir-enhancements.js"></script>
+ </div></div>
 </body></html>`;
 }
 function viewApplication(i){const a=data.applications[i];if(!a)return;const w=window.open('','_blank');if(!w)return alert('পপ-আপ অনুমতি দিন।');w.document.write(applicationDocument(a));w.document.close()}
@@ -524,5 +524,4 @@ function applyGoogleLanguage(lang){const combo=document.querySelector('.goog-te-
 function changeSiteLanguage(lang){localStorage.setItem('swapnanirLanguage',lang);if(lang==='bn'){const combo=document.querySelector('.goog-te-combo');if(combo){combo.value='bn';combo.dispatchEvent(new Event('change'))}else{document.cookie='googtrans=/bn/bn;path=/';location.reload()}return}if(!applyGoogleLanguage(lang)){setTimeout(()=>{if(!applyGoogleLanguage(lang))alert('অনুবাদ চালু করতে ইন্টারনেট সংযোগ প্রয়োজন। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।')},1200)}}
 function v(id){return document.getElementById(id)?.value||''}
 initializeSwapnanirStorage().then(async()=>{apply();document.documentElement.style.fontSize=(16*(Number(data.fontScale)||1))+'px';startLiveClock();initVisitorCounter();const {data:sessionData}=await supabaseClient.auth.getSession();if(isAdminUser(sessionData.session?.user)){await loadApplications();hideAll();document.getElementById('admin').classList.remove('hidden');const st=document.getElementById('cloudSaveStatus');if(st)st.textContent='Supabase সংযুক্ত — তথ্য সংরক্ষণ সফল হলে নিশ্চিত বার্তা দেখাবে।';renderAdmin()}}).catch(e=>{console.error('Storage initialization failed:',e);alert('Supabase থেকে ওয়েবসাইটের তথ্য পড়া যায়নি: '+e.message);apply();document.documentElement.style.fontSize=(16*(Number(data.fontScale)||1))+'px';startLiveClock();initVisitorCounter()});
-</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script></body></html>
-
+</script><script src="assets/swapnanir-enhancements.js"></script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script></body></html>
