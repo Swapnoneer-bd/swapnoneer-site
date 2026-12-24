@@ -46,7 +46,135 @@ header{text-align:center;padding:24px 10px}header img{width:100px;height:100px;o
 .applicationForm .formFoot span{border-top:1px dotted #555;padding-top:7px;min-width:170px;text-align:center}
 .applicationActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .applicationRecord{padding:12px;border-bottom:1px solid #ffffff33}
-@media(max-width:600px){.applicationForm{padding:12px}.applicationForm .formGrid{grid-template-columns:1fr}.applicationForm .formField.full{grid-column:auto}}
+@media(max-width:600px){.applicationForm{padding:12px}.applicationForm .formGrid{grid-template-columns:1fr}.applicationForm .formField.full{grid-column:auto}} 
+/* ==================================
+   SWAPNONEER - MODERN BOX DESIGN
+   STEP 01: Replace old box appearance
+================================== */
+
+/* Main panels */
+.panel {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 61, 46, 0.94),
+    rgba(5, 29, 23, 0.96)
+  ) !important;
+
+  border: 1px solid rgba(244, 195, 41, 0.48) !important;
+  border-radius: 20px !important;
+  padding: 24px !important;
+  margin: 20px 0 !important;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Content cards */
+.card {
+  background: linear-gradient(
+    150deg,
+    rgba(20, 75, 56, 0.94),
+    rgba(7, 35, 27, 0.97)
+  ) !important;
+
+  border: 1px solid rgba(244, 195, 41, 0.38) !important;
+  border-radius: 18px !important;
+  padding: 20px !important;
+  margin: 0 !important;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Remove old rainbow border animation */
+.panel::before,
+.card::before {
+  display: none !important;
+}
+
+/* Hover effects */
+.panel:hover,
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold) !important;
+
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.32),
+    0 0 14px rgba(244, 195, 41, 0.10);
+}
+
+/* Card headings */
+.card h3 {
+  color: var(--gold);
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+/* Card text */
+.card p {
+  color: #f1f5ed;
+  line-height: 1.8;
+}
+
+/* Feature boxes */
+.featureCard {
+  background: linear-gradient(
+    135deg,
+    rgba(17, 75, 55, 0.95),
+    rgba(6, 34, 26, 0.96)
+  ) !important;
+
+  border: 1px solid rgba(244, 195, 41, 0.38);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.20);
+}
+
+/* Notice boxes */
+.notice {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(244, 195, 41, 0.25);
+  border-radius: 13px;
+  padding: 16px;
+  margin: 12px 0;
+  transition: background 0.25s ease;
+}
+
+.notice:hover {
+  background: rgba(244, 195, 41, 0.09);
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+  .panel {
+    padding: 15px !important;
+    border-radius: 16px !important;
+  }
+
+  .card {
+    padding: 15px !important;
+    border-radius: 15px !important;
+  }
+
+  .panel:hover,
+  .card:hover {
+    transform: none;
+  }
+}
 @media print{body{background:#fff!important;color:#111!important}.applicationForm{max-width:none;border:0;margin:0}.applicationForm input,.applicationForm textarea,.applicationForm select{border:0;border-bottom:1px solid #777;padding:4px 0;color:#111}.noPrint{display:none!important}}
 
 </style></head>
