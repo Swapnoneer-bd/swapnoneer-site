@@ -355,15 +355,7 @@ async function loadApplications(){
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function apply(){document.getElementById('siteName').textContent=data.name;document.getElementById('footerName').textContent=data.name;document.getElementById('siteAddress').textContent=data.address;document.getElementById('foundation').textContent=data.foundation;document.getElementById('logo').src=data.logo||defaultData.logo;if(data.bg)document.body.style.backgroundImage=`linear-gradient(#061a15d9,#061a15e8),url("${data.bg}")`;const motion=document.getElementById('backgroundMotion');if(motion){if(data.bgVideo){motion.src=data.bgVideo;motion.classList.remove('hidden');document.body.style.backgroundImage='none';motion.play().catch(()=>{})}else{motion.pause();motion.removeAttribute('src');motion.classList.add('hidden')}}renderNav();renderSliders();renderSupportLinks();renderHomeStatements()}
-function renderNav(){
-  let n=document.getElementById('nav');
-  n.innerHTML=
-    '<button class="active" onclick="home()">হোম</button>'+
-    data.menus.map(k=>
-      `<button onclick="openPage('${k}')">${esc(data.labels[k]||k)}</button>`
-    ).join('')+
-    '<button class="gold" onclick="openPage(\'solar\')">🌍 সৌরজগৎ</button>';
-}
+   
 function enter(){document.getElementById('welcome').classList.add('hidden')}
 function hideAll(){['home','page','login','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'))}
 function home(){hideAll();document.getElementById('home').classList.remove('hidden')}
@@ -456,99 +448,6 @@ function renderSolarSystem(){
     </div>`;
 }
 
-
-// ব্যক্তির বিস্তারিত প্রোফাইল
-function openPersonProfile(type,index){
-
-  const person = data.people[type]?.[index];
-  if(!person) return;
-
-  window.profileReturnTo = 'solar';
-
-  const labels = {
-    name:'নাম',
-    designation:'পদবি',
-    address:'ঠিকানা',
-    father:'পিতার নাম',
-    mother:'মাতার নাম',
-    className:'শ্রেণি',
-    roll:'রোল নম্বর',
-    institution:'শিক্ষা প্রতিষ্ঠান',
-    degree:'শিক্ষাগত ডিগ্রি'
-  };
-
-  const skip = ['photo','galleryKey','extraFields'];
-
-  let details = Object.entries(person)
-    .filter(([key,value])=>
-      !skip.includes(key) &&
-      value !== '' &&
-      value !== null &&
-      value !== undefined &&
-      typeof value !== 'object'
-    )
-    .map(([key,value])=>`
-      <div class="profile-detail-item">
-        <b>${esc(labels[key]||key)}</b>
-        <p>${esc(value)}</p>
-      </div>
-    `).join('');
-
-  if(person.extraFields?.length){
-    details += person.extraFields.map(f=>`
-      <div class="profile-detail-item">
-        <b>${esc(f.label)}</b>
-        <p>${esc(f.value)}</p>
-      </div>
-    `).join('');
-  }
-
-  let p = document.getElementById('page');
-  hideAll();
-  p.classList.remove('hidden');
-
-  p.innerHTML = `
-    <div class="panel">
-      <div class="profile-sheet">
-
-        <div style="text-align:center">
-          <img src="${esc(person.photo||'https://placehold.co/150x150?text=Profile')}"
-            style="width:145px;height:145px;object-fit:cover;border-radius:50%;border:4px solid #c49b27">
-
-          <h2>${esc(person.name||'নাম নেই')}</h2>
-          <h3>${esc(person.designation||'')}</h3>
-        </div>
-
-        <hr>
-
-        <h3>ব্যক্তিগত ও অন্যান্য বিস্তারিত তথ্য</h3>
-
-        <div class="profile-detail-grid">
-          ${details || '<p>এখনো কোনো বিস্তারিত তথ্য যোগ করা হয়নি।</p>'}
-        </div>
-
-        <div class="noPrint" style="text-align:center;margin-top:25px">
-          <button class="gold" onclick="printPersonProfile()">
-            📄 PDF / প্রিন্ট
-          </button>
-
-          <button onclick="openPage('solar')">
-            ফিরে যান
-          </button>
-        </div>
-
-      </div>
-    </div>`;
-}
-
-// PDF তৈরি বা প্রিন্ট
-function printPersonProfile(){
-  document.body.classList.add('print-profile');
-  window.print();
-  setTimeout(()=>{
-    document.body.classList.remove('print-profile');
-  },1000);
-}   
 function openStudentGallery(i){let a=data.studentGalleries[String(i)]||[];showPhotoGallery('স্টুডেন্ট গ্যালারি',a)}function openVisitorGallery(i){let a=data.visitorGalleries[String(i)]||[];showPhotoGallery('পরিদর্শন গ্যালারি',a)}function showPhotoGallery(t,a){let p=document.getElementById('page');hideAll();p.classList.remove('hidden');p.innerHTML=`<div class="panel"><h2>${esc(t)}</h2><div class="grid">${a.map(x=>`<img src="${esc(x)}" style="width:100%;border-radius:12px">`).join('')||'<p>এখনো কোনো ছবি যোগ করা হয়নি।</p>'}</div><button onclick="home()">ফিরে যান</button></div>`}
 
 let timers=[];
