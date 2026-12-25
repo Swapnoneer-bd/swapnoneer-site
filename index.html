@@ -236,6 +236,16 @@ header{text-align:center;padding:24px 10px}header img{width:100px;height:100px;o
         transform: none;
     }
 }
+/* All Profile Cards Hover Animation */
+.profile-card {
+  transition: transform .4s ease, box-shadow .4s ease !important;
+  cursor: pointer;
+}
+
+.profile-card:hover {
+  transform: translateY(-9px) scale(1.02) !important;
+  box-shadow: 0 15px 35px rgba(244,195,41,.30) !important;
+}
 </style></head>
 <body>
 <video id="backgroundMotion" class="hidden" muted autoplay loop playsinline style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none"></video>
