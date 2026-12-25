@@ -345,13 +345,21 @@ async function loadApplications(){
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function apply(){document.getElementById('siteName').textContent=data.name;document.getElementById('footerName').textContent=data.name;document.getElementById('siteAddress').textContent=data.address;document.getElementById('foundation').textContent=data.foundation;document.getElementById('logo').src=data.logo||defaultData.logo;if(data.bg)document.body.style.backgroundImage=`linear-gradient(#061a15d9,#061a15e8),url("${data.bg}")`;const motion=document.getElementById('backgroundMotion');if(motion){if(data.bgVideo){motion.src=data.bgVideo;motion.classList.remove('hidden');document.body.style.backgroundImage='none';motion.play().catch(()=>{})}else{motion.pause();motion.removeAttribute('src');motion.classList.add('hidden')}}renderNav();renderSliders();renderSupportLinks();renderHomeStatements()}
-function renderNav(){let n=document.getElementById('nav');n.innerHTML='<button class="active" onclick="home()">হোম</button>'+data.menus.map(k=>`<button onclick="openPage('${k}')">${esc(data.labels[k]||k)}</button>`).join('')}
+function renderNav(){
+  let n=document.getElementById('nav');
+  n.innerHTML=
+    '<button class="active" onclick="home()">হোম</button>'+
+    data.menus.map(k=>
+      `<button onclick="openPage('${k}')">${esc(data.labels[k]||k)}</button>`
+    ).join('')+
+    '<button class="gold" onclick="openPage(\'solar\')">🌍 সৌরজগৎ</button>';
+}
 function enter(){document.getElementById('welcome').classList.add('hidden')}
 function hideAll(){['home','page','login','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'))}
 function home(){hideAll();document.getElementById('home').classList.remove('hidden')}
 function openPage(k){hideAll();if(k==='login'){document.getElementById('login').classList.remove('hidden');return}let p=document.getElementById('page');p.classList.remove('hidden');let title=data.labels[k]||k,html=`<div class="panel"><h2>${esc(title)}</h2>`;
  if(k==='apply'){renderApplicationPage(p);return}
-if(k==='about')html+=`<p style="text-align:center">${esc(data.foundation)}</p>`;
+else if(k==='solar')html+=renderSolarSystem();
 if(k==='students'){let arr=data.people.students||[];html+=`<div class="featureCard">মোট শিক্ষার্থী: <b>${arr.length}</b> জন</div><div class="grid">${arr.map((x,i)=>`<div class="card profile-card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name||'')}</h3><p>পিতার নাম: ${esc(x.father||'')}</p><p>মাতার নাম: ${esc(x.mother||'')}</p><p>শ্রেণী: ${esc(x.className||x.designation||'')}</p><p>রোল নম্বর: ${esc(x.roll||'')}</p><p>শিক্ষা প্রতিষ্ঠান: ${esc(x.institution||'')}</p>${(x.extraFields||[]).map(f=>`<p>${esc(f.label)}: ${esc(f.value)}</p>`).join('')}<button class="gold" onclick="openStudentGallery('${esc(x.galleryKey||i)}')">স্টুডেন্ট গ্যালারি</button></div>`).join('')}</div>`}
 else if(k==='teachers'||k==='staff'||k==='committee'||k==='visitors'){let arr=data.people[k]||[];html+=`<div class="grid">${arr.map((x,i)=>`<div class="card profile-card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name||'')}</h3><p>পদমর্যাদা: ${esc(x.designation||'')}</p>${k==='teachers'?`<p>ডিগ্রি: ${esc(x.degree||'')}</p>`:''}<p>ঠিকানা: ${esc(x.address||'')}</p>${k==='visitors'?`<button class="gold" onclick="openVisitorGallery('${esc(x.galleryKey||i)}')">পরিদর্শন গ্যালারি</button>`:''}</div>`).join('')}</div>`}
 else if(data.people[k]){let arr=data.people[k];html+=`<div class="grid">${arr.map(x=>`<div class="card profile-card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name)}</h3><p>${esc(x.designation||'')}</p><p>${esc(x.address||'')}</p></div>`).join('')}</div>`}
@@ -362,6 +370,175 @@ html+=renderSectionBlocks(k);p.innerHTML=html+'</div>'}
 function formatSectionText(b){const lines=String(b.paragraph||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(b.listType==='ordered')return '<ol>'+lines.map(x=>'<li>'+esc(x.replace(/^[-•]\s*/,''))+'</li>').join('')+'</ol>';if(b.listType==='unordered')return '<ul>'+lines.map(x=>'<li>'+esc(x.replace(/^[-•]\s*/,''))+'</li>').join('');return lines.map(x=>'<p>'+esc(x)+'</p>').join('')}
 function renderSectionBlocks(k){return (data.sections[k]||[]).map((b,i)=>`<div class="card"><h3>${esc(b.headline||'')}</h3>${b.image?`<img src="${esc(b.image)}" style="max-width:220px;width:100%;height:auto;border-radius:12px">`:''}${b.imageName?`<p>${esc(b.imageName)}</p>`:''}<div>${formatSectionText(b)}</div></div>`).join('')}
 function renderHomeStatements(){const el=document.getElementById('homeStatements');if(el)el.innerHTML=renderSectionBlocks('__home__')}
+function renderSolarSystem(){
+
+  const types = [
+    ['students','শিক্ষার্থী'],
+    ['teachers','শিক্ষক'],
+    ['staff','কর্মকর্তা ও কর্মচারী'],
+    ['committee','কমিটি সদস্য'],
+    ['visitors','অতিথি']
+  ];
+
+  const groups = types.map(([type,label])=>({
+    type,label,people:data.people[type]||[]
+  })).filter(g=>g.people.length);
+
+  const total = groups.reduce((n,g)=>n+g.people.length,0);
+
+  let rings = '';
+  let cards = '';
+  let ringIndex = 0;
+
+  groups.forEach(group=>{
+    const radius = 105 + ringIndex * 65;
+    const duration = 25 + ringIndex * 12;
+
+    rings += `
+      <div class="orbit-ring" style="--radius:${radius}px">
+        <div class="orbit-rotator" style="--duration:${duration}s">
+          ${group.people.map((person,i)=>{
+            const angle = (360/group.people.length)*i;
+            return `
+              <button class="orbit-position"
+                style="--angle:${angle}deg;--radius:${radius}px"
+                title="${esc(person.name||'প্রোফাইল')}"
+                onclick="openPersonProfile('${group.type}',${i})">
+                <span class="orbit-counter" style="--duration:${duration}s">
+                  <img class="orbit-avatar"
+                    src="${esc(person.photo||'https://placehold.co/100x100?text=Profile')}"
+                    alt="${esc(person.name||'প্রোফাইল')}">
+                </span>
+              </button>`;
+          }).join('')}
+        </div>
+      </div>`;
+
+    cards += group.people.map((person,i)=>`
+      <div class="solar-mini-card"
+        onclick="openPersonProfile('${group.type}',${i})">
+        <img src="${esc(person.photo||'https://placehold.co/100x100?text=Profile')}"
+          alt="${esc(person.name||'')}">
+        <h4>${esc(person.name||'নাম নেই')}</h4>
+        <small>${esc(person.designation||group.label)}</small>
+        <p>বিস্তারিত দেখুন →</p>
+      </div>
+    `).join('');
+
+    ringIndex++;
+  });
+
+  return `
+    <div class="solar-panel">
+      <h2>আমাদের পরিবার: সৌরজগৎ</h2>
+      <p>যেকোনো ব্যক্তির ছবিতে ক্লিক করে তাঁর বিস্তারিত পরিচিতি দেখুন।</p>
+
+      <div class="solar-stage">
+        ${rings}
+        <img class="solar-center"
+          src="${esc(data.logo||defaultData.logo)}"
+          alt="প্রতিষ্ঠানের লোগো">
+      </div>
+
+      <h2>আমাদের সকল সদস্য</h2>
+      <div class="solar-profile-grid">${cards}</div>
+      <p>মোট প্রোফাইল: ${total} জন</p>
+    </div>`;
+}
+
+
+// ব্যক্তির বিস্তারিত প্রোফাইল
+function openPersonProfile(type,index){
+
+  const person = data.people[type]?.[index];
+  if(!person) return;
+
+  window.profileReturnTo = 'solar';
+
+  const labels = {
+    name:'নাম',
+    designation:'পদবি',
+    address:'ঠিকানা',
+    father:'পিতার নাম',
+    mother:'মাতার নাম',
+    className:'শ্রেণি',
+    roll:'রোল নম্বর',
+    institution:'শিক্ষা প্রতিষ্ঠান',
+    degree:'শিক্ষাগত ডিগ্রি'
+  };
+
+  const skip = ['photo','galleryKey','extraFields'];
+
+  let details = Object.entries(person)
+    .filter(([key,value])=>
+      !skip.includes(key) &&
+      value !== '' &&
+      value !== null &&
+      value !== undefined &&
+      typeof value !== 'object'
+    )
+    .map(([key,value])=>`
+      <div class="profile-detail-item">
+        <b>${esc(labels[key]||key)}</b>
+        <p>${esc(value)}</p>
+      </div>
+    `).join('');
+
+  if(person.extraFields?.length){
+    details += person.extraFields.map(f=>`
+      <div class="profile-detail-item">
+        <b>${esc(f.label)}</b>
+        <p>${esc(f.value)}</p>
+      </div>
+    `).join('');
+  }
+
+  let p = document.getElementById('page');
+  hideAll();
+  p.classList.remove('hidden');
+
+  p.innerHTML = `
+    <div class="panel">
+      <div class="profile-sheet">
+
+        <div style="text-align:center">
+          <img src="${esc(person.photo||'https://placehold.co/150x150?text=Profile')}"
+            style="width:145px;height:145px;object-fit:cover;border-radius:50%;border:4px solid #c49b27">
+
+          <h2>${esc(person.name||'নাম নেই')}</h2>
+          <h3>${esc(person.designation||'')}</h3>
+        </div>
+
+        <hr>
+
+        <h3>ব্যক্তিগত ও অন্যান্য বিস্তারিত তথ্য</h3>
+
+        <div class="profile-detail-grid">
+          ${details || '<p>এখনো কোনো বিস্তারিত তথ্য যোগ করা হয়নি।</p>'}
+        </div>
+
+        <div class="noPrint" style="text-align:center;margin-top:25px">
+          <button class="gold" onclick="printPersonProfile()">
+            📄 PDF / প্রিন্ট
+          </button>
+
+          <button onclick="openPage('solar')">
+            ফিরে যান
+          </button>
+        </div>
+
+      </div>
+    </div>`;
+}
+
+// PDF তৈরি বা প্রিন্ট
+function printPersonProfile(){
+  document.body.classList.add('print-profile');
+  window.print();
+  setTimeout(()=>{
+    document.body.classList.remove('print-profile');
+  },1000);
+}   
 function openStudentGallery(i){let a=data.studentGalleries[String(i)]||[];showPhotoGallery('স্টুডেন্ট গ্যালারি',a)}function openVisitorGallery(i){let a=data.visitorGalleries[String(i)]||[];showPhotoGallery('পরিদর্শন গ্যালারি',a)}function showPhotoGallery(t,a){let p=document.getElementById('page');hideAll();p.classList.remove('hidden');p.innerHTML=`<div class="panel"><h2>${esc(t)}</h2><div class="grid">${a.map(x=>`<img src="${esc(x)}" style="width:100%;border-radius:12px">`).join('')||'<p>এখনো কোনো ছবি যোগ করা হয়নি।</p>'}</div><button onclick="home()">ফিরে যান</button></div>`}
 
 let timers=[];
@@ -440,7 +617,189 @@ function applicationDocument(a){
  .signatures{display:flex;justify-content:space-between;gap:30px;margin-top:42px;font-size:14px}.signatures span{border-top:1px dotted #333;padding-top:7px;min-width:190px;text-align:center}
  .foot{font-size:11px;margin-top:18px;text-align:center;color:#555}
  @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{border:2px dotted #a66b6b}}
- </style><body><div class="sheet"><img class="watermark" src="${esc(data.logo||defaultData.logo)}"><div class="content">
+ 
+/* Interactive Solar System */
+.solar-panel {
+  text-align: center;
+  padding: 25px 10px;
+  overflow: hidden;
+}
+
+.solar-stage {
+  width: min(540px, 96vw);
+  height: min(540px, 96vw);
+  position: relative;
+  margin: 25px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #174b38 0%, #08271f 55%, #03130f 100%);
+  box-shadow: 0 0 45px #f4c32922;
+}
+
+.solar-center {
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid #f4c329;
+  object-fit: cover;
+  z-index: 5;
+  box-shadow: 0 0 25px #f4c32988;
+}
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--radius) * 2);
+  height: calc(var(--radius) * 2);
+  transform: translate(-50%, -50%);
+  border: 1px dashed #f4c32988;
+  border-radius: 50%;
+}
+
+.orbit-rotator {
+  position: absolute;
+  inset: 0;
+  animation: orbitRotate var(--duration) linear infinite;
+}
+
+.orbit-position {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: rotate(var(--angle)) translateX(var(--radius)) translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.orbit-counter {
+  display: block;
+  animation: orbitCounter var(--duration) linear infinite;
+}
+
+.orbit-avatar {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #f4c329;
+  background: #123c2c;
+  box-shadow: 0 0 15px #f4c32988;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.orbit-position:hover .orbit-avatar {
+  transform: scale(1.3);
+  box-shadow: 0 0 25px #f4c329;
+}
+
+@keyframes orbitRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitCounter {
+  to { transform: rotate(-360deg); }
+}
+
+.solar-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.solar-mini-card {
+  cursor: pointer;
+  padding: 13px;
+  border: 1px solid #f4c32999;
+  border-radius: 16px;
+  background: linear-gradient(145deg,#164c38,#061e17);
+  color: white;
+  transition: .3s;
+}
+
+.solar-mini-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px #f4c32944;
+}
+
+.solar-mini-card img {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f4c329;
+}
+
+.profile-sheet {
+  background: #fff;
+  color: #222;
+  padding: 25px;
+  border-radius: 14px;
+}
+
+.profile-sheet h2,
+.profile-sheet h3 {
+  color: #174b38;
+}
+
+.profile-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 12px;
+}
+
+.profile-detail-item {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  background: #f7f8f5;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width:600px) {
+  .solar-stage {
+    transform: scale(.78);
+    transform-origin: center;
+    margin: -35px auto;
+  }
+  .solar-profile-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .orbit-avatar {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media print {
+  body.print-profile * {
+    visibility: hidden !important;
+  }
+  body.print-profile .profile-sheet,
+  body.print-profile .profile-sheet * {
+    visibility: visible !important;
+  }
+  body.print-profile .profile-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+  body.print-profile .noPrint {
+    display: none !important;
+  }
+}
+</style><body><div class="sheet"><img class="watermark" src="${esc(data.logo||defaultData.logo)}"><div class="content">
  <div class="head"><img class="logo" src="${esc(data.logo||defaultData.logo)}"><div><div class="school">${esc(data.name)}</div><div class="address">${esc(data.address)}</div></div>${photo?`<img class="photo" src="${photo}">`:'<div class="photo"></div>'}</div>
  <h2>Student Profile</h2><div class="meta">Application No: ${esc(a.id)} &nbsp; | &nbsp; Date: ${esc(a.date)} &nbsp; | &nbsp; ${esc(a.type)}</div>
  ${fieldRows}
