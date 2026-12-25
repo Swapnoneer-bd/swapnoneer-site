@@ -572,7 +572,26 @@ async function changeAdminCredentials(){
  document.getElementById('newAdminPassword').value='';document.getElementById('confirmAdminPassword').value='';alert('Supabase অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন হয়েছে।');
 }
 async function logout(){await supabaseClient.auth.signOut();home()}
-const tabs=[['dashboard','ড্যাশবোর্ড'],['general','সাধারণ তথ্য'],['images','লোগো ও ব্যাকগ্রাউন্ড'],['slides','হোম স্লাইডার'],['content','পেজের বক্স পরিচালনা'],['people','সকল ব্যক্তির তালিকা'],['students','শিক্ষার্থী তথ্য'],['teachers','শিক্ষক তথ্য'],['committee','কমিটি তথ্য'],['visitors','ভিজিটর তথ্য'],['staff','স্টাফ তথ্য'],['notices','নোটিশ'],['gallery','গ্যালারি'],['applications','আবেদন ব্যবস্থাপনা'],['menus','মেনু পরিচালনা'],['contacts','Contact Settings'],['security','পাসওয়ার্ড পরিবর্তন']];
+const tabs=[
+['dashboard','ড্যাশবোর্ড'],
+['visual','Visual Website Builder'],
+['general','সাধারণ তথ্য'],
+['images','লোগো ও ব্যাকগ্রাউন্ড'],
+['slides','হোম স্লাইডার'],
+['content','পেজের বক্স পরিচালনা'],
+['people','সকল ব্যক্তির তালিকা'],
+['students','শিক্ষার্থী তথ্য'],
+['teachers','শিক্ষক তথ্য'],
+['committee','কমিটি তথ্য'],
+['visitors','ভিজিটর তথ্য'],
+['staff','স্টাফ তথ্য'],
+['notices','নোটিশ'],
+['gallery','গ্যালারি'],
+['applications','আবেদন ব্যবস্থাপনা'],
+['menus','মেনু পরিচালনা'],
+['contacts','Contact Settings'],
+['security','পাসওয়ার্ড পরিবর্তন']
+];
 function renderAdmin(tab='general'){document.getElementById('adminTabs').innerHTML=tabs.map(([k,t])=>`<button onclick="adminTab('${k}')">${t}</button>`).join('');adminTab(tab)}
 function adminTab(k){let a=document.getElementById('adminArea'),html='';
 if(k==='dashboard')html=`<h3>প্রতিষ্ঠানের সারসংক্ষেপ</h3><div class="grid"><div class="featureCard"><b>শিক্ষার্থী</b><h2>${data.people.students.length}</h2></div><div class="featureCard"><b>শিক্ষক</b><h2>${data.people.teachers.length}</h2></div><div class="featureCard"><b>কমিটি সদস্য</b><h2>${data.people.committee.length}</h2></div><div class="featureCard"><b>ভিজিটর</b><h2>${data.people.visitors.length}</h2></div><div class="featureCard"><b>নোটিশ</b><h2>${data.notices.length}</h2></div><div class="featureCard"><b>গ্যালারির ছবি</b><h2>${data.gallery.length}</h2></div></div><p class="small">প্রতিটি বিভাগে গিয়ে তথ্য যোগ, সম্পাদনা ও মুছে ফেলতে পারবেন।</p>`;
@@ -586,9 +605,85 @@ if(k==='gallery')html=`<h3>গ্যালারিতে ছবি / ভিড�
 if(k==='applications')html=renderApplicationsAdmin();
  if(k==='menus')html=`<h3>মেনু যোগ করুন</h3><label>মেনুর নাম<input id="mLabel"></label><label>মেনু কী (ইংরেজি ছোট হাতের অক্ষর)<input id="mKey"></label><button class="gold" onclick="let key=v('mKey').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(key&&!data.menus.includes(key)){data.menus.push(key);data.labels[key]=v('mLabel');save();renderNav();adminTab('menus')}">মেনু যোগ</button><h3>বর্তমান মেনু</h3>${data.menus.map(k=>`<div class="row"><input id="label_${k}" value="${esc(data.labels[k]||k)}"><button onclick="data.labels['${k}']=v('label_${k}');save();renderNav();adminTab('menus')">নাম পরিবর্তন</button><button class="danger" onclick="data.menus=data.menus.filter(x=>x!=='${k}');save();renderNav();adminTab('menus')">মুছুন</button></div>`).join('')}`;
 if(k==='contacts')html=`<h3>যোগাযোগের তথ্য পরিবর্তন</h3><p class="small">এখানে দেওয়া তথ্য ভাসমান হেডফোন বাটনে দেখাবে। নম্বর ও লিংক সঠিকভাবে লিখে সংরক্ষণ করুন।</p><label>Facebook Profile/Page URL<input id="cFacebook" type="url" placeholder="https://www.facebook.com/..." value="${esc(data.contacts.facebook)}"></label><label>WhatsApp নম্বর (দেশের কোডসহ, যেমন 8801XXXXXXXXX)<input id="cWhatsapp" type="tel" placeholder="8801XXXXXXXXX" value="${esc(data.contacts.whatsapp)}"></label><label>Contact Phone নম্বর<input id="cPhone" type="tel" placeholder="+8801XXXXXXXXX" value="${esc(data.contacts.phone)}"></label><label>অতিরিক্ত যোগাযোগ নম্বর ১<input id="cExtra1" type="tel" value="${esc(data.contacts.extra1)}"></label><label>অতিরিক্ত যোগাযোগ নম্বর ২<input id="cExtra2" type="tel" value="${esc(data.contacts.extra2)}"></label><h3>মোবাইল ব্যাংকিং নম্বর</h3><label>bKash নম্বর<input id="cBkash" type="tel" placeholder="01XXXXXXXXX" value="${esc(data.contacts.bkash)}"></label><label>Nagad নম্বর<input id="cNagad" type="tel" placeholder="01XXXXXXXXX" value="${esc(data.contacts.nagad)}"></label><label>Rocket নম্বর<input id="cRocket" type="tel" placeholder="01XXXXXXXXX" value="${esc(data.contacts.rocket)}"></label><button class="gold" onclick="saveContacts()">যোগাযোগের তথ্য সংরক্ষণ</button>`;
+if(k==='visual')html=`
+<h3>Visual Website Builder</h3>
+
+<div class="featureCard">
+<h3>লেখার আকার নিয়ন্ত্রণ</h3>
+
+<p>স্লাইডার সরিয়ে ওয়েবসাইটের লেখার আকার পরিবর্তন করুন।</p>
+
+<label>
+লেখার আকার:
+<strong id="visualFontPreview">
+${(16*(Number(data.fontScale)||1)).toFixed(1)}px
+</strong>
+
+<input
+id="visualFontScale"
+type="range"
+min="0.85"
+max="1.30"
+step="0.05"
+value="${Number(data.fontScale)||1}"
+oninput="previewVisualFontScale(this.value)"
+>
+</label>
+
+<button class="gold" onclick="saveVisualFontScale()">
+পরিবর্তন সংরক্ষণ করুন
+</button>
+
+<button onclick="resetVisualFontPreview()">
+আগের অবস্থায় ফিরুন
+</button>
+
+<p class="small">
+প্রথমে Preview দেখুন। পছন্দ হলে সংরক্ষণ করুন।
+</p>
+</div>
+`;
 if(k==='security')html=`<h3>Supabase অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন</h3><p class="small">লগইন ইমেইল Supabase Authentication থেকে নিয়ন্ত্রিত হবে। এখানে শুধু নতুন পাসওয়ার্ড সেট করতে পারবেন।</p><label>নতুন পাসওয়ার্ড<input id="newAdminPassword" type="password" autocomplete="new-password" placeholder="কমপক্ষে ১০ অক্ষর"></label><label>নতুন পাসওয়ার্ড নিশ্চিত করুন<input id="confirmAdminPassword" type="password" autocomplete="new-password" placeholder="আবার লিখুন"></label><button class="gold" onclick="changeAdminCredentials()">পাসওয়ার্ড পরিবর্তন</button>`;
 a.innerHTML=html;if(k==='people'||['students','teachers','committee','visitors','staff'].includes(k)){if(k!=='people')document.getElementById('pType').value=k;updatePersonFields()}if(k==='content')document.getElementById('secPage')?.addEventListener('change',loadSectionList)}
 
+function previewVisualFontScale(value){
+    const scale=Math.max(0.85,Math.min(1.30,Number(value)||1));
+
+    document.documentElement.style.fontSize=(16*scale)+'px';
+
+    const preview=document.getElementById('visualFontPreview');
+
+    if(preview){
+        preview.textContent=(16*scale).toFixed(1)+'px';
+    }
+}
+
+function resetVisualFontPreview(){
+    const scale=Number(data.fontScale)||1;
+
+    const slider=document.getElementById('visualFontScale');
+
+    if(slider) slider.value=scale;
+
+    previewVisualFontScale(scale);
+}
+
+async function saveVisualFontScale(){
+    const slider=document.getElementById('visualFontScale');
+
+    if(!slider) return;
+
+    data.fontScale=Number(slider.value)||1;
+
+    if(await save()){
+        document.documentElement.style.fontSize=
+            (16*data.fontScale)+'px';
+
+        alert('লেখার আকার সফলভাবে সংরক্ষিত হয়েছে।');
+
+        adminTab('visual');
+    }
+}
 function applicationFieldHtml(f,i){const id='appf_'+i,req=f.required?'required':'';let control=f.type==='textarea'?`<textarea id="${id}" ${req}></textarea>`:f.type==='date'?`<input id="${id}" type="date" ${req}>`:`<input id="${id}" type="${['tel','email','number'].includes(f.type)?f.type:'text'}" ${req}>`;return `<div class="formField ${f.type==='textarea'?'full':''}"><label for="${id}">${esc(f.label)}${f.required?' *':''}</label>${control}</div>`}
 function renderApplicationPage(p){if(!data.applicationsOpen){p.innerHTML='<div class="panel"><h2>আবেদন গ্রহণ বন্ধ</h2><p>বর্তমানে অনলাইনে আবেদন গ্রহণ করা হচ্ছে না।</p><button onclick="home()">হোমে ফিরে যান</button></div>';return}const types=data.applicationTypes||[{key:'student',label:'শিক্ষার্থী আবেদন'}];p.innerHTML=`<div class="panel"><h2>আবেদন করুন</h2><p style="text-align:center">ফর্মটি পূরণ করুন এবং আবেদনকারীর ছবি আপলোড করুন। (*) চিহ্নিত ঘরগুলো আবশ্যক।</p><form class="applicationForm" id="publicApplicationForm" onsubmit="submitApplication(event)"><div class="formHeading"><img src="${esc(data.logo||defaultData.logo)}"><strong>${esc(data.name)}</strong><div>${esc(data.address)}</div><h3>Student Profile / Application Form</h3></div><label>আবেদনের ধরন<select id="applicationType" name="applicationType">${types.map(t=>`<option value="${esc(t.key)}">${esc(t.label)}</option>`).join('')}</select></label><div class="formGrid">${(data.applicationFields||[]).map(applicationFieldHtml).join('')}<div class="formField full"><label>আবেদনকারীর ছবি আপলোড করুন *</label><input id="applicantPhoto" type="file" accept="image/*" required><small>ছবিটি প্রিন্ট করা আবেদনপত্রের ডান পাশে দেখানো হবে।</small></div></div><p style="font-size:12px">অভিভাবকের সম্মতি: আমি নিশ্চিত করছি যে প্রদত্ত তথ্য সঠিক এবং প্রয়োজনীয় তথ্য ব্যবহারের বিষয়ে অবগত আছি।</p><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="appConsent" required style="width:auto;margin-top:4px">আমি / আমার অভিভাবক আবেদন জমা দিতে সম্মত।</label><div class="applicationActions noPrint"><button class="gold" type="submit">আবেদন জমা দিন</button><button type="button" onclick="home()">ফিরে যান</button></div><div class="formFoot"><span>অভিভাবকের স্বাক্ষর</span><span>আবেদনকারীর স্বাক্ষর</span></div></form><p class="small">জমা পড়া আবেদন পরিচালক প্যানেলের “আবেদন ব্যবস্থাপনা” বিভাগে দেখা ও প্রিন্ট করা যাবে। আবেদন ও ওয়েবসাইটের তথ্য Supabase-এ সংরক্ষণের জন্য প্রস্তুত।</p></div>`}
 async function submitApplication(e){
