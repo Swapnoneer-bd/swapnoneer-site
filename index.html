@@ -255,7 +255,7 @@ header{text-align:center;padding:24px 10px}header img{width:100px;height:100px;o
 <div class="utilityBar">
   <div class="searchWrap"><input id="siteSearch" type="search" placeholder="ওয়েবসাইটে খুঁজুন..." aria-label="ওয়েবসাইটে খুঁজুন" oninput="searchSite(this.value)"><button type="button" onclick="searchSite(v('siteSearch'))">খুঁজুন</button></div>
   <select id="siteLanguage" class="languageSelect" aria-label="Select website language" onchange="changeSiteLanguage(this.value)"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="fa">فارسی</option><option value="zh-CN">中文</option></select>
-  <span class="utilityPill" id="visitorCount">👁 ভিজিটর: ০</span>
+
 </div>
 <div id="liveClock"></div><div id="google_translate_element" aria-hidden="true"></div>
 <main>
@@ -621,71 +621,6 @@ function applicationDocument(a){
  .signatures{display:flex;justify-content:space-between;gap:30px;margin-top:42px;font-size:14px}.signatures span{border-top:1px dotted #333;padding-top:7px;min-width:190px;text-align:center}
  .foot{font-size:11px;margin-top:18px;text-align:center;color:#555}
  @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{border:2px dotted #a66b6b}}
- 
-/* Interactive Solar System */
-.solar-panel {
-  text-align: center;
-  padding: 25px 10px;
-  overflow: hidden;
-}
-
-.solar-stage {
-  width: min(540px, 96vw);
-  height: min(540px, 96vw);
-  position: relative;
-  margin: 25px auto;
-  border-radius: 50%;
-  background: radial-gradient(circle, #174b38 0%, #08271f 55%, #03130f 100%);
-  box-shadow: 0 0 45px #f4c32922;
-}
-
-.solar-center {
-  position: absolute;
-  width: 85px;
-  height: 85px;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 3px solid #f4c329;
-  object-fit: cover;
-  z-index: 5;
-  box-shadow: 0 0 25px #f4c32988;
-}
-
-.orbit-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--radius) * 2);
-  height: calc(var(--radius) * 2);
-  transform: translate(-50%, -50%);
-  border: 1px dashed #f4c32988;
-  border-radius: 50%;
-}
-
-.orbit-rotator {
-  position: absolute;
-  inset: 0;
-  animation: orbitRotate var(--duration) linear infinite;
-}
-
-.orbit-position {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: rotate(var(--angle)) translateX(var(--radius)) translate(-50%, -50%);
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-  z-index: 4;
-}
-
-.orbit-counter {
-  display: block;
-  animation: orbitCounter var(--duration) linear infinite;
-}
 
 .orbit-avatar {
   width: 58px;
