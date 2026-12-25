@@ -145,6 +145,97 @@ header{text-align:center;padding:24px 10px}header img{width:100px;height:100px;o
 @media(max-width:600px){.applicationForm{padding:12px}.applicationForm .formGrid{grid-template-columns:1fr}.applicationForm .formField.full{grid-column:auto}}
 @media print{body{background:#fff!important;color:#111!important}.applicationForm{max-width:none;border:0;margin:0}.applicationForm input,.applicationForm textarea,.applicationForm select{border:0;border-bottom:1px solid #777;padding:4px 0;color:#111}.noPrint{display:none!important}}
 
+
+/* =================================
+   MODERN PREMIUM PROFILE CARDS
+================================= */
+
+.profile-card {
+    position: relative;
+    padding: 25px 18px !important;
+    border-radius: 22px !important;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(
+        160deg,
+        rgba(22, 91, 65, 0.95),
+        rgba(5, 30, 23, 0.98)
+    ) !important;
+    border: 1px solid rgba(244, 195, 41, 0.55);
+    transition: all .4s ease;
+}
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        #f4c329,
+        #fff1a8,
+        #c99b18
+    );
+}
+
+.profile-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(244, 195, 41, .2);
+}
+
+.profile-card img {
+    width: 125px !important;
+    height: 125px !important;
+    object-fit: cover;
+    border-radius: 50% !important;
+    border: 4px solid #f4c329 !important;
+    padding: 4px;
+    background: #123c2c;
+    box-shadow: 0 0 22px rgba(244, 195, 41, .3);
+    margin: 8px auto 15px;
+}
+
+.profile-card h3 {
+    font-size: 20px;
+    color: #ffdc70 !important;
+    margin: 10px 0;
+    font-weight: 800;
+}
+
+.profile-card p {
+    font-size: 14px;
+    color: #f4f5ee;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+.profile-card .gold {
+    margin-top: 12px;
+    border-radius: 25px;
+    padding: 10px 20px;
+}
+
+@media(max-width:600px) {
+    .profile-card {
+        padding: 20px 14px !important;
+    }
+
+    .profile-card img {
+        width: 105px !important;
+        height: 105px !important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .profile-card {
+        transition: none;
+    }
+    .profile-card:hover {
+        transform: none;
+    }
+}
 </style></head>
 <body>
 <video id="backgroundMotion" class="hidden" muted autoplay loop playsinline style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none"></video>
@@ -261,9 +352,9 @@ function home(){hideAll();document.getElementById('home').classList.remove('hidd
 function openPage(k){hideAll();if(k==='login'){document.getElementById('login').classList.remove('hidden');return}let p=document.getElementById('page');p.classList.remove('hidden');let title=data.labels[k]||k,html=`<div class="panel"><h2>${esc(title)}</h2>`;
  if(k==='apply'){renderApplicationPage(p);return}
 if(k==='about')html+=`<p style="text-align:center">${esc(data.foundation)}</p>`;
-if(k==='students'){let arr=data.people.students||[];html+=`<div class="featureCard">মোট শিক্ষার্থী: <b>${arr.length}</b> জন</div><div class="grid">${arr.map((x,i)=>`<div class="card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name||'')}</h3><p>পিতার নাম: ${esc(x.father||'')}</p><p>মাতার নাম: ${esc(x.mother||'')}</p><p>শ্রেণী: ${esc(x.className||x.designation||'')}</p><p>রোল নম্বর: ${esc(x.roll||'')}</p><p>শিক্ষা প্রতিষ্ঠান: ${esc(x.institution||'')}</p>${(x.extraFields||[]).map(f=>`<p>${esc(f.label)}: ${esc(f.value)}</p>`).join('')}<button class="gold" onclick="openStudentGallery('${esc(x.galleryKey||i)}')">স্টুডেন্ট গ্যালারি</button></div>`).join('')}</div>`}
-else if(k==='teachers'||k==='staff'||k==='committee'||k==='visitors'){let arr=data.people[k]||[];html+=`<div class="grid">${arr.map((x,i)=>`<div class="card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name||'')}</h3><p>পদমর্যাদা: ${esc(x.designation||'')}</p>${k==='teachers'?`<p>ডিগ্রি: ${esc(x.degree||'')}</p>`:''}<p>ঠিকানা: ${esc(x.address||'')}</p>${k==='visitors'?`<button class="gold" onclick="openVisitorGallery('${esc(x.galleryKey||i)}')">পরিদর্শন গ্যালারি</button>`:''}</div>`).join('')}</div>`}
-else if(data.people[k]){let arr=data.people[k];html+=`<div class="grid">${arr.map(x=>`<div class="card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name)}</h3><p>${esc(x.designation||'')}</p><p>${esc(x.address||'')}</p></div>`).join('')}</div>`}
+if(k==='students'){let arr=data.people.students||[];html+=`<div class="featureCard">মোট শিক্ষার্থী: <b>${arr.length}</b> জন</div><div class="grid">${arr.map((x,i)=>`<div class="card profile-card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name||'')}</h3><p>পিতার নাম: ${esc(x.father||'')}</p><p>মাতার নাম: ${esc(x.mother||'')}</p><p>শ্রেণী: ${esc(x.className||x.designation||'')}</p><p>রোল নম্বর: ${esc(x.roll||'')}</p><p>শিক্ষা প্রতিষ্ঠান: ${esc(x.institution||'')}</p>${(x.extraFields||[]).map(f=>`<p>${esc(f.label)}: ${esc(f.value)}</p>`).join('')}<button class="gold" onclick="openStudentGallery('${esc(x.galleryKey||i)}')">স্টুডেন্ট গ্যালারি</button></div>`).join('')}</div>`}
+else if(k==='teachers'||k==='staff'||k==='committee'||k==='visitors'){let arr=data.people[k]||[];html+=`<div class="grid">${arr.map((x,i)=>`<div class="card profile-card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name||'')}</h3><p>পদমর্যাদা: ${esc(x.designation||'')}</p>${k==='teachers'?`<p>ডিগ্রি: ${esc(x.degree||'')}</p>`:''}<p>ঠিকানা: ${esc(x.address||'')}</p>${k==='visitors'?`<button class="gold" onclick="openVisitorGallery('${esc(x.galleryKey||i)}')">পরিদর্শন গ্যালারি</button>`:''}</div>`).join('')}</div>`}
+else if(data.people[k]){let arr=data.people[k];html+=`<div class="grid">${arr.map(x=>`<div class="card profile-card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name)}</h3><p>${esc(x.designation||'')}</p><p>${esc(x.address||'')}</p></div>`).join('')}</div>`}
 else if(k==='notice')html+=data.notices.map(x=>`<div class="notice"><b>${esc(x.title)}</b><p>${esc(x.body)}</p></div>`).join('')||'<p>এখনো কোনো নোটিশ নেই।</p>';
 else if(k==='gallery')html+=`<div class="grid">${data.gallery.map(raw=>{const x=typeof raw==='string'?{type:'image',data:raw}:raw;return x.type==='video'?`<video controls playsinline style="width:100%;border-radius:12px"><source src="${esc(x.data)}"></video>`:`<img style="width:100%;border-radius:12px" src="${esc(x.data)}">`}).join('')}</div>`;
 else if(k==='language')html+='<p>আপনার পছন্দের ভাষা নির্বাচন করুন। ভাষা নির্বাচন করলে ওয়েবসাইটের দৃশ্যমান লেখা সেই ভাষায় অনুবাদ হবে।</p><select class="languageSelect" style="width:100%" onchange="changeSiteLanguage(this.value)"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="fa">فارسی</option><option value="zh-CN">中文</option></select>'; 
