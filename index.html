@@ -28,108 +28,12 @@ header{text-align:center;padding:24px 10px}header img{width:100px;height:100px;o
 @media(max-width:600px){.utilityBar{align-items:stretch}.utilityActions{justify-content:center}}
 
 
-
-/* =====================================
-   SWAPNONEER PREMIUM GLASS CARD DESIGN
-===================================== */
-
-.panel,
-.card {
-    position: relative;
-    isolation: isolate;
-    border: 1px solid rgba(244, 195, 41, 0.55);
-    border-radius: 20px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(18, 75, 54, 0.88),
-            rgba(4, 28, 22, 0.94)
-        );
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.30),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
-    overflow: hidden;
-}
-
-.panel {
-    padding: 22px;
-    margin: 18px 0;
-}
-
-.card {
-    padding: 20px;
-    margin: 0;
-    text-align: center;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    border-color: #f4c329;
-    box-shadow:
-        0 15px 35px rgba(0, 0, 0, 0.4),
-        0 0 18px rgba(244, 195, 41, 0.18);
-}
-
-.panel h2,
-.card h3 {
-    color: #f4c329;
-    text-shadow: 0 2px 10px rgba(244, 195, 41, 0.18);
-}
-
-.card p {
-    line-height: 1.75;
-    color: #f4f5ee;
-}
-
-.card img {
-    border: 3px solid #f4c329;
-    box-shadow: 0 0 15px rgba(244, 195, 41, 0.25);
-    transition: transform 0.35s ease;
-}
-
-.card:hover img {
-    transform: scale(1.06);
-}
-
-.panel:focus-within,
-.card:focus-within {
-    border-color: #f4c329;
-}
-
-@media (max-width: 600px) {
-    .panel {
-        padding: 15px;
-        border-radius: 16px;
-    }
-
-    .card {
-        padding: 16px;
-        border-radius: 16px;
-    }
-
-    .card:hover {
-        transform: translateY(-3px);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .panel,
-    .card,
-    .card img {
-        transition: none;
-    }
-
-    .card:hover,
-    .card:hover img {
-        transform: none;
-    }
-}
+/* Animated rainbow outline only; no content styling changes */
+.panel,.card{position:relative;isolation:isolate;border:2px solid transparent;background-clip:padding-box}
+.panel::before,.card::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--border-angle,0deg),#ff4d4d,#ffb84d,#fff34d,#62e879,#42d9ff,#8c70ff,#ff65c8,#ff4d4d);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:0;animation:borderRainbow 7s linear infinite}
+.panel>*,.card>*{position:relative;z-index:1}
+@keyframes borderRainbow{to{--border-angle:360deg}}
+@property --border-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
 .applicationForm{max-width:1000px;margin:12px auto;padding:20px;background:#fff;color:#222;border:1px solid #aaa;border-radius:8px}
 .applicationForm h2,.applicationForm h3{color:#183e70}
 .applicationForm label{color:#222;font-weight:600;margin-top:5px}
@@ -145,107 +49,6 @@ header{text-align:center;padding:24px 10px}header img{width:100px;height:100px;o
 @media(max-width:600px){.applicationForm{padding:12px}.applicationForm .formGrid{grid-template-columns:1fr}.applicationForm .formField.full{grid-column:auto}}
 @media print{body{background:#fff!important;color:#111!important}.applicationForm{max-width:none;border:0;margin:0}.applicationForm input,.applicationForm textarea,.applicationForm select{border:0;border-bottom:1px solid #777;padding:4px 0;color:#111}.noPrint{display:none!important}}
 
-
-/* =================================
-   MODERN PREMIUM PROFILE CARDS
-================================= */
-
-.profile-card {
-    position: relative;
-    padding: 25px 18px !important;
-    border-radius: 22px !important;
-    text-align: center;
-    overflow: hidden;
-    background: linear-gradient(
-        160deg,
-        rgba(22, 91, 65, 0.95),
-        rgba(5, 30, 23, 0.98)
-    ) !important;
-    border: 1px solid rgba(244, 195, 41, 0.55);
-    transition: all .4s ease;
-}
-
-.profile-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(
-        90deg,
-        #f4c329,
-        #fff1a8,
-        #c99b18
-    );
-}
-
-.profile-card:hover {
-    transform: translateY(-9px);
-    box-shadow: 0 15px 35px rgba(244, 195, 41, .2);
-}
-
-.profile-card img {
-    width: 125px !important;
-    height: 125px !important;
-    object-fit: cover;
-    border-radius: 50% !important;
-    border: 4px solid #f4c329 !important;
-    padding: 4px;
-    background: #123c2c;
-    box-shadow: 0 0 22px rgba(244, 195, 41, .3);
-    margin: 8px auto 15px;
-}
-
-.profile-card h3 {
-    font-size: 20px;
-    color: #ffdc70 !important;
-    margin: 10px 0;
-    font-weight: 800;
-}
-
-.profile-card p {
-    font-size: 14px;
-    color: #f4f5ee;
-    line-height: 1.8;
-    margin: 5px 0;
-}
-
-.profile-card .gold {
-    margin-top: 12px;
-    border-radius: 25px;
-    padding: 10px 20px;
-}
-
-@media(max-width:600px) {
-    .profile-card {
-        padding: 20px 14px !important;
-    }
-
-    .profile-card img {
-        width: 105px !important;
-        height: 105px !important;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    .profile-card {
-        transition: none;
-    }
-    .profile-card:hover {
-        transform: none;
-    }
-}
-/* All Profile Cards Hover Animation */
-.profile-card {
-  transition: transform .4s ease, box-shadow .4s ease !important;
-  cursor: pointer;
-}
-
-.profile-card:hover {
-  transform: translateY(-9px) scale(1.02) !important;
-  box-shadow: 0 15px 35px rgba(244,195,41,.30) !important;
-}
 </style></head>
 <body>
 <video id="backgroundMotion" class="hidden" muted autoplay loop playsinline style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none"></video>
@@ -255,7 +58,7 @@ header{text-align:center;padding:24px 10px}header img{width:100px;height:100px;o
 <div class="utilityBar">
   <div class="searchWrap"><input id="siteSearch" type="search" placeholder="ওয়েবসাইটে খুঁজুন..." aria-label="ওয়েবসাইটে খুঁজুন" oninput="searchSite(this.value)"><button type="button" onclick="searchSite(v('siteSearch'))">খুঁজুন</button></div>
   <select id="siteLanguage" class="languageSelect" aria-label="Select website language" onchange="changeSiteLanguage(this.value)"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="fa">فارسی</option><option value="zh-CN">中文</option></select>
-
+  <span class="utilityPill" id="visitorCount">👁 ভিজিটর: ০</span>
 </div>
 <div id="liveClock"></div><div id="google_translate_element" aria-hidden="true"></div>
 <main>
@@ -355,16 +158,16 @@ async function loadApplications(){
 }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function apply(){document.getElementById('siteName').textContent=data.name;document.getElementById('footerName').textContent=data.name;document.getElementById('siteAddress').textContent=data.address;document.getElementById('foundation').textContent=data.foundation;document.getElementById('logo').src=data.logo||defaultData.logo;if(data.bg)document.body.style.backgroundImage=`linear-gradient(#061a15d9,#061a15e8),url("${data.bg}")`;const motion=document.getElementById('backgroundMotion');if(motion){if(data.bgVideo){motion.src=data.bgVideo;motion.classList.remove('hidden');document.body.style.backgroundImage='none';motion.play().catch(()=>{})}else{motion.pause();motion.removeAttribute('src');motion.classList.add('hidden')}}renderNav();renderSliders();renderSupportLinks();renderHomeStatements()}
-   
+function renderNav(){let n=document.getElementById('nav');n.innerHTML='<button class="active" onclick="home()">হোম</button>'+data.menus.map(k=>`<button onclick="openPage('${k}')">${esc(data.labels[k]||k)}</button>`).join('')}
 function enter(){document.getElementById('welcome').classList.add('hidden')}
 function hideAll(){['home','page','login','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'))}
 function home(){hideAll();document.getElementById('home').classList.remove('hidden')}
 function openPage(k){hideAll();if(k==='login'){document.getElementById('login').classList.remove('hidden');return}let p=document.getElementById('page');p.classList.remove('hidden');let title=data.labels[k]||k,html=`<div class="panel"><h2>${esc(title)}</h2>`;
  if(k==='apply'){renderApplicationPage(p);return}
-else if(k==='solar')html+=renderSolarSystem();
-if(k==='students'){let arr=data.people.students||[];html+=`<div class="featureCard">মোট শিক্ষার্থী: <b>${arr.length}</b> জন</div><div class="grid">${arr.map((x,i)=>`<div class="card profile-card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name||'')}</h3><p>পিতার নাম: ${esc(x.father||'')}</p><p>মাতার নাম: ${esc(x.mother||'')}</p><p>শ্রেণী: ${esc(x.className||x.designation||'')}</p><p>রোল নম্বর: ${esc(x.roll||'')}</p><p>শিক্ষা প্রতিষ্ঠান: ${esc(x.institution||'')}</p>${(x.extraFields||[]).map(f=>`<p>${esc(f.label)}: ${esc(f.value)}</p>`).join('')}<button class="gold" onclick="openStudentGallery('${esc(x.galleryKey||i)}')">স্টুডেন্ট গ্যালারি</button></div>`).join('')}</div>`}
-else if(k==='teachers'||k==='staff'||k==='committee'||k==='visitors'){let arr=data.people[k]||[];html+=`<div class="grid">${arr.map((x,i)=>`<div class="card profile-card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name||'')}</h3><p>পদমর্যাদা: ${esc(x.designation||'')}</p>${k==='teachers'?`<p>ডিগ্রি: ${esc(x.degree||'')}</p>`:''}<p>ঠিকানা: ${esc(x.address||'')}</p>${k==='visitors'?`<button class="gold" onclick="openVisitorGallery('${esc(x.galleryKey||i)}')">পরিদর্শন গ্যালারি</button>`:''}</div>`).join('')}</div>`}
-else if(data.people[k]){let arr=data.people[k];html+=`<div class="grid">${arr.map(x=>`<div class="card profile-card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name)}</h3><p>${esc(x.designation||'')}</p><p>${esc(x.address||'')}</p></div>`).join('')}</div>`}
+if(k==='about')html+=`<p style="text-align:center">${esc(data.foundation)}</p>`;
+if(k==='students'){let arr=data.people.students||[];html+=`<div class="featureCard">মোট শিক্ষার্থী: <b>${arr.length}</b> জন</div><div class="grid">${arr.map((x,i)=>`<div class="card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name||'')}</h3><p>পিতার নাম: ${esc(x.father||'')}</p><p>মাতার নাম: ${esc(x.mother||'')}</p><p>শ্রেণী: ${esc(x.className||x.designation||'')}</p><p>রোল নম্বর: ${esc(x.roll||'')}</p><p>শিক্ষা প্রতিষ্ঠান: ${esc(x.institution||'')}</p>${(x.extraFields||[]).map(f=>`<p>${esc(f.label)}: ${esc(f.value)}</p>`).join('')}<button class="gold" onclick="openStudentGallery('${esc(x.galleryKey||i)}')">স্টুডেন্ট গ্যালারি</button></div>`).join('')}</div>`}
+else if(k==='teachers'||k==='staff'||k==='committee'||k==='visitors'){let arr=data.people[k]||[];html+=`<div class="grid">${arr.map((x,i)=>`<div class="card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name||'')}</h3><p>পদমর্যাদা: ${esc(x.designation||'')}</p>${k==='teachers'?`<p>ডিগ্রি: ${esc(x.degree||'')}</p>`:''}<p>ঠিকানা: ${esc(x.address||'')}</p>${k==='visitors'?`<button class="gold" onclick="openVisitorGallery('${esc(x.galleryKey||i)}')">পরিদর্শন গ্যালারি</button>`:''}</div>`).join('')}</div>`}
+else if(data.people[k]){let arr=data.people[k];html+=`<div class="grid">${arr.map(x=>`<div class="card">${x.photo?`<img src="${esc(x.photo)}">`:''}<h3>${esc(x.name)}</h3><p>${esc(x.designation||'')}</p><p>${esc(x.address||'')}</p></div>`).join('')}</div>`}
 else if(k==='notice')html+=data.notices.map(x=>`<div class="notice"><b>${esc(x.title)}</b><p>${esc(x.body)}</p></div>`).join('')||'<p>এখনো কোনো নোটিশ নেই।</p>';
 else if(k==='gallery')html+=`<div class="grid">${data.gallery.map(raw=>{const x=typeof raw==='string'?{type:'image',data:raw}:raw;return x.type==='video'?`<video controls playsinline style="width:100%;border-radius:12px"><source src="${esc(x.data)}"></video>`:`<img style="width:100%;border-radius:12px" src="${esc(x.data)}">`}).join('')}</div>`;
 else if(k==='language')html+='<p>আপনার পছন্দের ভাষা নির্বাচন করুন। ভাষা নির্বাচন করলে ওয়েবসাইটের দৃশ্যমান লেখা সেই ভাষায় অনুবাদ হবে।</p><select class="languageSelect" style="width:100%" onchange="changeSiteLanguage(this.value)"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="fa">فارسی</option><option value="zh-CN">中文</option></select>'; 
@@ -372,82 +175,6 @@ html+=renderSectionBlocks(k);p.innerHTML=html+'</div>'}
 function formatSectionText(b){const lines=String(b.paragraph||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(b.listType==='ordered')return '<ol>'+lines.map(x=>'<li>'+esc(x.replace(/^[-•]\s*/,''))+'</li>').join('')+'</ol>';if(b.listType==='unordered')return '<ul>'+lines.map(x=>'<li>'+esc(x.replace(/^[-•]\s*/,''))+'</li>').join('');return lines.map(x=>'<p>'+esc(x)+'</p>').join('')}
 function renderSectionBlocks(k){return (data.sections[k]||[]).map((b,i)=>`<div class="card"><h3>${esc(b.headline||'')}</h3>${b.image?`<img src="${esc(b.image)}" style="max-width:220px;width:100%;height:auto;border-radius:12px">`:''}${b.imageName?`<p>${esc(b.imageName)}</p>`:''}<div>${formatSectionText(b)}</div></div>`).join('')}
 function renderHomeStatements(){const el=document.getElementById('homeStatements');if(el)el.innerHTML=renderSectionBlocks('__home__')}
-function renderSolarSystem(){
-
-  const types = [
-    ['students','শিক্ষার্থী'],
-    ['teachers','শিক্ষক'],
-    ['staff','কর্মকর্তা ও কর্মচারী'],
-    ['committee','কমিটি সদস্য'],
-    ['visitors','অতিথি']
-  ];
-
-  const groups = types.map(([type,label])=>({
-    type,label,people:data.people[type]||[]
-  })).filter(g=>g.people.length);
-
-  const total = groups.reduce((n,g)=>n+g.people.length,0);
-
-  let rings = '';
-  let cards = '';
-  let ringIndex = 0;
-
-  groups.forEach(group=>{
-    const radius = 105 + ringIndex * 65;
-    const duration = 25 + ringIndex * 12;
-
-    rings += `
-      <div class="orbit-ring" style="--radius:${radius}px">
-        <div class="orbit-rotator" style="--duration:${duration}s">
-          ${group.people.map((person,i)=>{
-            const angle = (360/group.people.length)*i;
-            return `
-              <button class="orbit-position"
-                style="--angle:${angle}deg;--radius:${radius}px"
-                title="${esc(person.name||'প্রোফাইল')}"
-                onclick="openPersonProfile('${group.type}',${i})">
-                <span class="orbit-counter" style="--duration:${duration}s">
-                  <img class="orbit-avatar"
-                    src="${esc(person.photo||'https://placehold.co/100x100?text=Profile')}"
-                    alt="${esc(person.name||'প্রোফাইল')}">
-                </span>
-              </button>`;
-          }).join('')}
-        </div>
-      </div>`;
-
-    cards += group.people.map((person,i)=>`
-      <div class="solar-mini-card"
-        onclick="openPersonProfile('${group.type}',${i})">
-        <img src="${esc(person.photo||'https://placehold.co/100x100?text=Profile')}"
-          alt="${esc(person.name||'')}">
-        <h4>${esc(person.name||'নাম নেই')}</h4>
-        <small>${esc(person.designation||group.label)}</small>
-        <p>বিস্তারিত দেখুন →</p>
-      </div>
-    `).join('');
-
-    ringIndex++;
-  });
-
-  return `
-    <div class="solar-panel">
-      <h2>আমাদের পরিবার: সৌরজগৎ</h2>
-      <p>যেকোনো ব্যক্তির ছবিতে ক্লিক করে তাঁর বিস্তারিত পরিচিতি দেখুন।</p>
-
-      <div class="solar-stage">
-        ${rings}
-        <img class="solar-center"
-          src="${esc(data.logo||defaultData.logo)}"
-          alt="প্রতিষ্ঠানের লোগো">
-      </div>
-
-      <h2>আমাদের সকল সদস্য</h2>
-      <div class="solar-profile-grid">${cards}</div>
-      <p>মোট প্রোফাইল: ${total} জন</p>
-    </div>`;
-}
-
 function openStudentGallery(i){let a=data.studentGalleries[String(i)]||[];showPhotoGallery('স্টুডেন্ট গ্যালারি',a)}function openVisitorGallery(i){let a=data.visitorGalleries[String(i)]||[];showPhotoGallery('পরিদর্শন গ্যালারি',a)}function showPhotoGallery(t,a){let p=document.getElementById('page');hideAll();p.classList.remove('hidden');p.innerHTML=`<div class="panel"><h2>${esc(t)}</h2><div class="grid">${a.map(x=>`<img src="${esc(x)}" style="width:100%;border-radius:12px">`).join('')||'<p>এখনো কোনো ছবি যোগ করা হয়নি।</p>'}</div><button onclick="home()">ফিরে যান</button></div>`}
 
 let timers=[];
@@ -471,26 +198,7 @@ async function changeAdminCredentials(){
  document.getElementById('newAdminPassword').value='';document.getElementById('confirmAdminPassword').value='';alert('Supabase অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন হয়েছে।');
 }
 async function logout(){await supabaseClient.auth.signOut();home()}
-const tabs=[
-['dashboard','ড্যাশবোর্ড'],
-['visual','Visual Website Builder'],
-['general','সাধারণ তথ্য'],
-['images','লোগো ও ব্যাকগ্রাউন্ড'],
-['slides','হোম স্লাইডার'],
-['content','পেজের বক্স পরিচালনা'],
-['people','সকল ব্যক্তির তালিকা'],
-['students','শিক্ষার্থী তথ্য'],
-['teachers','শিক্ষক তথ্য'],
-['committee','কমিটি তথ্য'],
-['visitors','ভিজিটর তথ্য'],
-['staff','স্টাফ তথ্য'],
-['notices','নোটিশ'],
-['gallery','গ্যালারি'],
-['applications','আবেদন ব্যবস্থাপনা'],
-['menus','মেনু পরিচালনা'],
-['contacts','Contact Settings'],
-['security','পাসওয়ার্ড পরিবর্তন']
-];
+const tabs=[['dashboard','ড্যাশবোর্ড'],['general','সাধারণ তথ্য'],['images','লোগো ও ব্যাকগ্রাউন্ড'],['slides','হোম স্লাইডার'],['content','পেজের বক্স পরিচালনা'],['people','সকল ব্যক্তির তালিকা'],['students','শিক্ষার্থী তথ্য'],['teachers','শিক্ষক তথ্য'],['committee','কমিটি তথ্য'],['visitors','ভিজিটর তথ্য'],['staff','স্টাফ তথ্য'],['notices','নোটিশ'],['gallery','গ্যালারি'],['applications','আবেদন ব্যবস্থাপনা'],['menus','মেনু পরিচালনা'],['contacts','Contact Settings'],['security','পাসওয়ার্ড পরিবর্তন']];
 function renderAdmin(tab='general'){document.getElementById('adminTabs').innerHTML=tabs.map(([k,t])=>`<button onclick="adminTab('${k}')">${t}</button>`).join('');adminTab(tab)}
 function adminTab(k){let a=document.getElementById('adminArea'),html='';
 if(k==='dashboard')html=`<h3>প্রতিষ্ঠানের সারসংক্ষেপ</h3><div class="grid"><div class="featureCard"><b>শিক্ষার্থী</b><h2>${data.people.students.length}</h2></div><div class="featureCard"><b>শিক্ষক</b><h2>${data.people.teachers.length}</h2></div><div class="featureCard"><b>কমিটি সদস্য</b><h2>${data.people.committee.length}</h2></div><div class="featureCard"><b>ভিজিটর</b><h2>${data.people.visitors.length}</h2></div><div class="featureCard"><b>নোটিশ</b><h2>${data.notices.length}</h2></div><div class="featureCard"><b>গ্যালারির ছবি</b><h2>${data.gallery.length}</h2></div></div><p class="small">প্রতিটি বিভাগে গিয়ে তথ্য যোগ, সম্পাদনা ও মুছে ফেলতে পারবেন।</p>`;
@@ -504,85 +212,9 @@ if(k==='gallery')html=`<h3>গ্যালারিতে ছবি / ভিড�
 if(k==='applications')html=renderApplicationsAdmin();
  if(k==='menus')html=`<h3>মেনু যোগ করুন</h3><label>মেনুর নাম<input id="mLabel"></label><label>মেনু কী (ইংরেজি ছোট হাতের অক্ষর)<input id="mKey"></label><button class="gold" onclick="let key=v('mKey').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(key&&!data.menus.includes(key)){data.menus.push(key);data.labels[key]=v('mLabel');save();renderNav();adminTab('menus')}">মেনু যোগ</button><h3>বর্তমান মেনু</h3>${data.menus.map(k=>`<div class="row"><input id="label_${k}" value="${esc(data.labels[k]||k)}"><button onclick="data.labels['${k}']=v('label_${k}');save();renderNav();adminTab('menus')">নাম পরিবর্তন</button><button class="danger" onclick="data.menus=data.menus.filter(x=>x!=='${k}');save();renderNav();adminTab('menus')">মুছুন</button></div>`).join('')}`;
 if(k==='contacts')html=`<h3>যোগাযোগের তথ্য পরিবর্তন</h3><p class="small">এখানে দেওয়া তথ্য ভাসমান হেডফোন বাটনে দেখাবে। নম্বর ও লিংক সঠিকভাবে লিখে সংরক্ষণ করুন।</p><label>Facebook Profile/Page URL<input id="cFacebook" type="url" placeholder="https://www.facebook.com/..." value="${esc(data.contacts.facebook)}"></label><label>WhatsApp নম্বর (দেশের কোডসহ, যেমন 8801XXXXXXXXX)<input id="cWhatsapp" type="tel" placeholder="8801XXXXXXXXX" value="${esc(data.contacts.whatsapp)}"></label><label>Contact Phone নম্বর<input id="cPhone" type="tel" placeholder="+8801XXXXXXXXX" value="${esc(data.contacts.phone)}"></label><label>অতিরিক্ত যোগাযোগ নম্বর ১<input id="cExtra1" type="tel" value="${esc(data.contacts.extra1)}"></label><label>অতিরিক্ত যোগাযোগ নম্বর ২<input id="cExtra2" type="tel" value="${esc(data.contacts.extra2)}"></label><h3>মোবাইল ব্যাংকিং নম্বর</h3><label>bKash নম্বর<input id="cBkash" type="tel" placeholder="01XXXXXXXXX" value="${esc(data.contacts.bkash)}"></label><label>Nagad নম্বর<input id="cNagad" type="tel" placeholder="01XXXXXXXXX" value="${esc(data.contacts.nagad)}"></label><label>Rocket নম্বর<input id="cRocket" type="tel" placeholder="01XXXXXXXXX" value="${esc(data.contacts.rocket)}"></label><button class="gold" onclick="saveContacts()">যোগাযোগের তথ্য সংরক্ষণ</button>`;
-if(k==='visual')html=`
-<h3>Visual Website Builder</h3>
-
-<div class="featureCard">
-<h3>লেখার আকার নিয়ন্ত্রণ</h3>
-
-<p>স্লাইডার সরিয়ে ওয়েবসাইটের লেখার আকার পরিবর্তন করুন।</p>
-
-<label>
-লেখার আকার:
-<strong id="visualFontPreview">
-${(16*(Number(data.fontScale)||1)).toFixed(1)}px
-</strong>
-
-<input
-id="visualFontScale"
-type="range"
-min="0.85"
-max="1.30"
-step="0.05"
-value="${Number(data.fontScale)||1}"
-oninput="previewVisualFontScale(this.value)"
->
-</label>
-
-<button class="gold" onclick="saveVisualFontScale()">
-পরিবর্তন সংরক্ষণ করুন
-</button>
-
-<button onclick="resetVisualFontPreview()">
-আগের অবস্থায় ফিরুন
-</button>
-
-<p class="small">
-প্রথমে Preview দেখুন। পছন্দ হলে সংরক্ষণ করুন।
-</p>
-</div>
-`;
 if(k==='security')html=`<h3>Supabase অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন</h3><p class="small">লগইন ইমেইল Supabase Authentication থেকে নিয়ন্ত্রিত হবে। এখানে শুধু নতুন পাসওয়ার্ড সেট করতে পারবেন।</p><label>নতুন পাসওয়ার্ড<input id="newAdminPassword" type="password" autocomplete="new-password" placeholder="কমপক্ষে ১০ অক্ষর"></label><label>নতুন পাসওয়ার্ড নিশ্চিত করুন<input id="confirmAdminPassword" type="password" autocomplete="new-password" placeholder="আবার লিখুন"></label><button class="gold" onclick="changeAdminCredentials()">পাসওয়ার্ড পরিবর্তন</button>`;
 a.innerHTML=html;if(k==='people'||['students','teachers','committee','visitors','staff'].includes(k)){if(k!=='people')document.getElementById('pType').value=k;updatePersonFields()}if(k==='content')document.getElementById('secPage')?.addEventListener('change',loadSectionList)}
 
-function previewVisualFontScale(value){
-    const scale=Math.max(0.85,Math.min(1.30,Number(value)||1));
-
-    document.documentElement.style.fontSize=(16*scale)+'px';
-
-    const preview=document.getElementById('visualFontPreview');
-
-    if(preview){
-        preview.textContent=(16*scale).toFixed(1)+'px';
-    }
-}
-
-function resetVisualFontPreview(){
-    const scale=Number(data.fontScale)||1;
-
-    const slider=document.getElementById('visualFontScale');
-
-    if(slider) slider.value=scale;
-
-    previewVisualFontScale(scale);
-}
-
-async function saveVisualFontScale(){
-    const slider=document.getElementById('visualFontScale');
-
-    if(!slider) return;
-
-    data.fontScale=Number(slider.value)||1;
-
-    if(await save()){
-        document.documentElement.style.fontSize=
-            (16*data.fontScale)+'px';
-
-        alert('লেখার আকার সফলভাবে সংরক্ষিত হয়েছে।');
-
-        adminTab('visual');
-    }
-}
 function applicationFieldHtml(f,i){const id='appf_'+i,req=f.required?'required':'';let control=f.type==='textarea'?`<textarea id="${id}" ${req}></textarea>`:f.type==='date'?`<input id="${id}" type="date" ${req}>`:`<input id="${id}" type="${['tel','email','number'].includes(f.type)?f.type:'text'}" ${req}>`;return `<div class="formField ${f.type==='textarea'?'full':''}"><label for="${id}">${esc(f.label)}${f.required?' *':''}</label>${control}</div>`}
 function renderApplicationPage(p){if(!data.applicationsOpen){p.innerHTML='<div class="panel"><h2>আবেদন গ্রহণ বন্ধ</h2><p>বর্তমানে অনলাইনে আবেদন গ্রহণ করা হচ্ছে না।</p><button onclick="home()">হোমে ফিরে যান</button></div>';return}const types=data.applicationTypes||[{key:'student',label:'শিক্ষার্থী আবেদন'}];p.innerHTML=`<div class="panel"><h2>আবেদন করুন</h2><p style="text-align:center">ফর্মটি পূরণ করুন এবং আবেদনকারীর ছবি আপলোড করুন। (*) চিহ্নিত ঘরগুলো আবশ্যক।</p><form class="applicationForm" id="publicApplicationForm" onsubmit="submitApplication(event)"><div class="formHeading"><img src="${esc(data.logo||defaultData.logo)}"><strong>${esc(data.name)}</strong><div>${esc(data.address)}</div><h3>Student Profile / Application Form</h3></div><label>আবেদনের ধরন<select id="applicationType" name="applicationType">${types.map(t=>`<option value="${esc(t.key)}">${esc(t.label)}</option>`).join('')}</select></label><div class="formGrid">${(data.applicationFields||[]).map(applicationFieldHtml).join('')}<div class="formField full"><label>আবেদনকারীর ছবি আপলোড করুন *</label><input id="applicantPhoto" type="file" accept="image/*" required><small>ছবিটি প্রিন্ট করা আবেদনপত্রের ডান পাশে দেখানো হবে।</small></div></div><p style="font-size:12px">অভিভাবকের সম্মতি: আমি নিশ্চিত করছি যে প্রদত্ত তথ্য সঠিক এবং প্রয়োজনীয় তথ্য ব্যবহারের বিষয়ে অবগত আছি।</p><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="appConsent" required style="width:auto;margin-top:4px">আমি / আমার অভিভাবক আবেদন জমা দিতে সম্মত।</label><div class="applicationActions noPrint"><button class="gold" type="submit">আবেদন জমা দিন</button><button type="button" onclick="home()">ফিরে যান</button></div><div class="formFoot"><span>অভিভাবকের স্বাক্ষর</span><span>আবেদনকারীর স্বাক্ষর</span></div></form><p class="small">জমা পড়া আবেদন পরিচালক প্যানেলের “আবেদন ব্যবস্থাপনা” বিভাগে দেখা ও প্রিন্ট করা যাবে। আবেদন ও ওয়েবসাইটের তথ্য Supabase-এ সংরক্ষণের জন্য প্রস্তুত।</p></div>`}
 async function submitApplication(e){
@@ -621,124 +253,7 @@ function applicationDocument(a){
  .signatures{display:flex;justify-content:space-between;gap:30px;margin-top:42px;font-size:14px}.signatures span{border-top:1px dotted #333;padding-top:7px;min-width:190px;text-align:center}
  .foot{font-size:11px;margin-top:18px;text-align:center;color:#555}
  @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{border:2px dotted #a66b6b}}
-
-.orbit-avatar {
-  width: 58px;
-  height: 58px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #f4c329;
-  background: #123c2c;
-  box-shadow: 0 0 15px #f4c32988;
-  transition: transform .3s, box-shadow .3s;
-}
-
-.orbit-position:hover .orbit-avatar {
-  transform: scale(1.3);
-  box-shadow: 0 0 25px #f4c329;
-}
-
-@keyframes orbitRotate {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes orbitCounter {
-  to { transform: rotate(-360deg); }
-}
-
-.solar-profile-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.solar-mini-card {
-  cursor: pointer;
-  padding: 13px;
-  border: 1px solid #f4c32999;
-  border-radius: 16px;
-  background: linear-gradient(145deg,#164c38,#061e17);
-  color: white;
-  transition: .3s;
-}
-
-.solar-mini-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 25px #f4c32944;
-}
-
-.solar-mini-card img {
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #f4c329;
-}
-
-.profile-sheet {
-  background: #fff;
-  color: #222;
-  padding: 25px;
-  border-radius: 14px;
-}
-
-.profile-sheet h2,
-.profile-sheet h3 {
-  color: #174b38;
-}
-
-.profile-detail-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 12px;
-}
-
-.profile-detail-item {
-  padding: 12px;
-  border-bottom: 1px solid #ddd;
-  background: #f7f8f5;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-
-@media(max-width:600px) {
-  .solar-stage {
-    transform: scale(.78);
-    transform-origin: center;
-    margin: -35px auto;
-  }
-  .solar-profile-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-  .orbit-avatar {
-    width: 48px;
-    height: 48px;
-  }
-}
-
-@media print {
-  body.print-profile * {
-    visibility: hidden !important;
-  }
-  body.print-profile .profile-sheet,
-  body.print-profile .profile-sheet * {
-    visibility: visible !important;
-  }
-  body.print-profile .profile-sheet {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    background: white !important;
-    color: black !important;
-    box-shadow: none !important;
-  }
-  body.print-profile .noPrint {
-    display: none !important;
-  }
-}
-</style><body><div class="sheet"><img class="watermark" src="${esc(data.logo||defaultData.logo)}"><div class="content">
+ </style><body><div class="sheet"><img class="watermark" src="${esc(data.logo||defaultData.logo)}"><div class="content">
  <div class="head"><img class="logo" src="${esc(data.logo||defaultData.logo)}"><div><div class="school">${esc(data.name)}</div><div class="address">${esc(data.address)}</div></div>${photo?`<img class="photo" src="${photo}">`:'<div class="photo"></div>'}</div>
  <h2>Student Profile</h2><div class="meta">Application No: ${esc(a.id)} &nbsp; | &nbsp; Date: ${esc(a.date)} &nbsp; | &nbsp; ${esc(a.type)}</div>
  ${fieldRows}
