@@ -28,12 +28,108 @@ header{text-align:center;padding:24px 10px}header img{width:100px;height:100px;o
 @media(max-width:600px){.utilityBar{align-items:stretch}.utilityActions{justify-content:center}}
 
 
-/* Animated rainbow outline only; no content styling changes */
-.panel,.card{position:relative;isolation:isolate;border:2px solid transparent;background-clip:padding-box}
-.panel::before,.card::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--border-angle,0deg),#ff4d4d,#ffb84d,#fff34d,#62e879,#42d9ff,#8c70ff,#ff65c8,#ff4d4d);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:0;animation:borderRainbow 7s linear infinite}
-.panel>*,.card>*{position:relative;z-index:1}
-@keyframes borderRainbow{to{--border-angle:360deg}}
-@property --border-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+
+/* =====================================
+   SWAPNONEER PREMIUM GLASS CARD DESIGN
+===================================== */
+
+.panel,
+.card {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgba(244, 195, 41, 0.55);
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18, 75, 54, 0.88),
+            rgba(4, 28, 22, 0.94)
+        );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    overflow: hidden;
+}
+
+.panel {
+    padding: 22px;
+    margin: 18px 0;
+}
+
+.card {
+    padding: 20px;
+    margin: 0;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #f4c329;
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(244, 195, 41, 0.18);
+}
+
+.panel h2,
+.card h3 {
+    color: #f4c329;
+    text-shadow: 0 2px 10px rgba(244, 195, 41, 0.18);
+}
+
+.card p {
+    line-height: 1.75;
+    color: #f4f5ee;
+}
+
+.card img {
+    border: 3px solid #f4c329;
+    box-shadow: 0 0 15px rgba(244, 195, 41, 0.25);
+    transition: transform 0.35s ease;
+}
+
+.card:hover img {
+    transform: scale(1.06);
+}
+
+.panel:focus-within,
+.card:focus-within {
+    border-color: #f4c329;
+}
+
+@media (max-width: 600px) {
+    .panel {
+        padding: 15px;
+        border-radius: 16px;
+    }
+
+    .card {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel,
+    .card,
+    .card img {
+        transition: none;
+    }
+
+    .card:hover,
+    .card:hover img {
+        transform: none;
+    }
+}
 .applicationForm{max-width:1000px;margin:12px auto;padding:20px;background:#fff;color:#222;border:1px solid #aaa;border-radius:8px}
 .applicationForm h2,.applicationForm h3{color:#183e70}
 .applicationForm label{color:#222;font-weight:600;margin-top:5px}
@@ -46,198 +142,11 @@ header{text-align:center;padding:24px 10px}header img{width:100px;height:100px;o
 .applicationForm .formFoot span{border-top:1px dotted #555;padding-top:7px;min-width:170px;text-align:center}
 .applicationActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .applicationRecord{padding:12px;border-bottom:1px solid #ffffff33}
-@media(max-width:600px){.applicationForm{padding:12px}.applicationForm .formGrid{grid-template-columns:1fr}.applicationForm .formField.full{grid-column:auto}} 
-/* ==================================
-   SWAPNONEER - MODERN BOX DESIGN
-   STEP 01: Replace old box appearance
-================================== */
-
-/* Main panels */
-.panel {
-  background: linear-gradient(
-    145deg,
-    rgba(13, 61, 46, 0.94),
-    rgba(5, 29, 23, 0.96)
-  ) !important;
-
-  border: 1px solid rgba(244, 195, 41, 0.48) !important;
-  border-radius: 20px !important;
-  padding: 24px !important;
-  margin: 20px 0 !important;
-
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
-
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-/* Content cards */
-.card {
-  background: linear-gradient(
-    150deg,
-    rgba(20, 75, 56, 0.94),
-    rgba(7, 35, 27, 0.97)
-  ) !important;
-
-  border: 1px solid rgba(244, 195, 41, 0.38) !important;
-  border-radius: 18px !important;
-  padding: 20px !important;
-  margin: 0 !important;
-
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-/* Remove old rainbow border animation */
-.panel::before,
-.card::before {
-  display: none !important;
-}
-
-/* Hover effects */
-.panel:hover,
-.card:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold) !important;
-
-  box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.32),
-    0 0 14px rgba(244, 195, 41, 0.10);
-}
-
-/* Card headings */
-.card h3 {
-  color: var(--gold);
-  font-size: 19px;
-  font-weight: 700;
-  margin-top: 8px;
-}
-
-/* Card text */
-.card p {
-  color: #f1f5ed;
-  line-height: 1.8;
-}
-
-/* Feature boxes */
-.featureCard {
-  background: linear-gradient(
-    135deg,
-    rgba(17, 75, 55, 0.95),
-    rgba(6, 34, 26, 0.96)
-  ) !important;
-
-  border: 1px solid rgba(244, 195, 41, 0.38);
-  border-radius: 16px;
-  padding: 18px;
-  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.20);
-}
-
-/* Notice boxes */
-.notice {
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(244, 195, 41, 0.25);
-  border-radius: 13px;
-  padding: 16px;
-  margin: 12px 0;
-  transition: background 0.25s ease;
-}
-
-.notice:hover {
-  background: rgba(244, 195, 41, 0.09);
-}
-
-/* Mobile adjustment */
-@media (max-width: 600px) {
-  .panel {
-    padding: 15px !important;
-    border-radius: 16px !important;
-  }
-
-  .card {
-    padding: 15px !important;
-    border-radius: 15px !important;
-  }
-
-  .panel:hover,
-  .card:hover {
-    transform: none;
-  }
-}
+@media(max-width:600px){.applicationForm{padding:12px}.applicationForm .formGrid{grid-template-columns:1fr}.applicationForm .formField.full{grid-column:auto}}
 @media print{body{background:#fff!important;color:#111!important}.applicationForm{max-width:none;border:0;margin:0}.applicationForm input,.applicationForm textarea,.applicationForm select{border:0;border-bottom:1px solid #777;padding:4px 0;color:#111}.noPrint{display:none!important}}
-   
-/* বক্সের ভেতরের বুলেট ও নাম্বার তালিকা */
-.card ul,
-.card ol,
-.panel ul,
-.panel ol {
-  padding-left: 26px;
-  margin: 12px 0;
-  line-height: 1.9;
-}
 
-.card ul {
-  list-style-type: disc;
-}
-
-.card ol {
-  list-style-type: decimal;
-}
-
-.card li,
-.panel li {
-  padding: 3px 0;
-  overflow-wrap: anywhere;
-}
-
-/* ব্যক্তির কার্ডের ভেতরের নতুন ছোট বক্স */
-.nestedBox {
-  width: 100%;
-  margin: 14px 0;
-  padding: 15px;
-  text-align: left;
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(244,195,41,.45);
-  border-radius: 13px;
-  overflow-wrap: anywhere;
-  transition: .3s ease;
-}
-
-.nestedBox h4 {
-  color: var(--gold);
-  margin: 0 0 10px;
-  font-size: 17px;
-}
-
-.nestedBox p {
-  line-height: 1.8;
-}
-
-.nestedBox ul,
-.nestedBox ol {
-  padding-left: 26px;
-  line-height: 1.9;
-}
-
-.nestedBox:hover {
-  border-color: var(--gold);
-  box-shadow: 0 5px 18px rgba(244,195,41,.15);
-}
-</style><link rel="stylesheet" href="assets/swapnanir-enhancements.css">
-</head>
-
-   <body>
+</style></head>
+<body>
 <video id="backgroundMotion" class="hidden" muted autoplay loop playsinline style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none"></video>
 <div class="welcome" id="welcome"><div class="rose">🌹</div><h2>Welcome to our website</h2><p>স্বপ্ননীড় বেশরগাতি এতিম ও বৃদ্ধা নিবাস</p><button class="gold" onclick="enter()">প্রবেশ করুন</button></div>
 <header><div class="headerTop"><div class="headerDate" id="liveDate"></div><img id="logo" src="https://placehold.co/200x200/063c2d/f4c329?text=LOGO" alt="লোগো"><div class="headerTime" id="liveTime"></div></div><h1 id="siteName">স্বপ্ননীড় বেশরগাতি এতিম ও বৃদ্ধা নিবাস</h1><p id="siteAddress">বেশরগাতি, বাগেরহাট, বাংলাদেশ</p></header>
@@ -245,7 +154,7 @@ header{text-align:center;padding:24px 10px}header img{width:100px;height:100px;o
 <div class="utilityBar">
   <div class="searchWrap"><input id="siteSearch" type="search" placeholder="ওয়েবসাইটে খুঁজুন..." aria-label="ওয়েবসাইটে খুঁজুন" oninput="searchSite(this.value)"><button type="button" onclick="searchSite(v('siteSearch'))">খুঁজুন</button></div>
   <select id="siteLanguage" class="languageSelect" aria-label="Select website language" onchange="changeSiteLanguage(this.value)"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="fa">فارسی</option><option value="zh-CN">中文</option></select>
-  <span class="utilityPill" id="visitorCount">👁 Visitor: ০</span>
+  <span class="utilityPill" id="visitorCount">👁 ভিজিটর: ০</span>
 </div>
 <div id="liveClock"></div><div id="google_translate_element" aria-hidden="true"></div>
 <main>
@@ -359,30 +268,7 @@ else if(k==='notice')html+=data.notices.map(x=>`<div class="notice"><b>${esc(x.t
 else if(k==='gallery')html+=`<div class="grid">${data.gallery.map(raw=>{const x=typeof raw==='string'?{type:'image',data:raw}:raw;return x.type==='video'?`<video controls playsinline style="width:100%;border-radius:12px"><source src="${esc(x.data)}"></video>`:`<img style="width:100%;border-radius:12px" src="${esc(x.data)}">`}).join('')}</div>`;
 else if(k==='language')html+='<p>আপনার পছন্দের ভাষা নির্বাচন করুন। ভাষা নির্বাচন করলে ওয়েবসাইটের দৃশ্যমান লেখা সেই ভাষায় অনুবাদ হবে।</p><select class="languageSelect" style="width:100%" onchange="changeSiteLanguage(this.value)"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="fa">فارسی</option><option value="zh-CN">中文</option></select>'; 
 html+=renderSectionBlocks(k);p.innerHTML=html+'</div>'}
-function formatSectionText(b){
-  const lines = String(b.paragraph || '')
-    .split(/\r?\n/)
-    .map(x => x.trim())
-    .filter(Boolean);
-
-  if(b.listType === 'ordered'){
-    return '<ol>' +
-      lines.map(x =>
-        '<li>' + esc(x.replace(/^[-•]\s*/,'')) + '</li>'
-      ).join('') +
-    '</ol>';
-  }
-
-  if(b.listType === 'unordered'){
-    return '<ul>' +
-      lines.map(x =>
-        '<li>' + esc(x.replace(/^[-•]\s*/,'')) + '</li>'
-      ).join('') +
-    '</ul>';
-  }
-
-  return lines.map(x => '<p>' + esc(x) + '</p>').join('');
-}
+function formatSectionText(b){const lines=String(b.paragraph||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(b.listType==='ordered')return '<ol>'+lines.map(x=>'<li>'+esc(x.replace(/^[-•]\s*/,''))+'</li>').join('')+'</ol>';if(b.listType==='unordered')return '<ul>'+lines.map(x=>'<li>'+esc(x.replace(/^[-•]\s*/,''))+'</li>').join('');return lines.map(x=>'<p>'+esc(x)+'</p>').join('')}
 function renderSectionBlocks(k){return (data.sections[k]||[]).map((b,i)=>`<div class="card"><h3>${esc(b.headline||'')}</h3>${b.image?`<img src="${esc(b.image)}" style="max-width:220px;width:100%;height:auto;border-radius:12px">`:''}${b.imageName?`<p>${esc(b.imageName)}</p>`:''}<div>${formatSectionText(b)}</div></div>`).join('')}
 function renderHomeStatements(){const el=document.getElementById('homeStatements');if(el)el.innerHTML=renderSectionBlocks('__home__')}
 function openStudentGallery(i){let a=data.studentGalleries[String(i)]||[];showPhotoGallery('স্টুডেন্ট গ্যালারি',a)}function openVisitorGallery(i){let a=data.visitorGalleries[String(i)]||[];showPhotoGallery('পরিদর্শন গ্যালারি',a)}function showPhotoGallery(t,a){let p=document.getElementById('page');hideAll();p.classList.remove('hidden');p.innerHTML=`<div class="panel"><h2>${esc(t)}</h2><div class="grid">${a.map(x=>`<img src="${esc(x)}" style="width:100%;border-radius:12px">`).join('')||'<p>এখনো কোনো ছবি যোগ করা হয়নি।</p>'}</div><button onclick="home()">ফিরে যান</button></div>`}
@@ -463,16 +349,13 @@ function applicationDocument(a){
  .signatures{display:flex;justify-content:space-between;gap:30px;margin-top:42px;font-size:14px}.signatures span{border-top:1px dotted #333;padding-top:7px;min-width:190px;text-align:center}
  .foot{font-size:11px;margin-top:18px;text-align:center;color:#555}
  @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{border:2px dotted #a66b6b}}
- </style>
- <body>
- <div class="sheet"><img class="watermark" src="${esc(data.logo||defaultData.logo)}"><div class="content">
+ </style><body><div class="sheet"><img class="watermark" src="${esc(data.logo||defaultData.logo)}"><div class="content">
  <div class="head"><img class="logo" src="${esc(data.logo||defaultData.logo)}"><div><div class="school">${esc(data.name)}</div><div class="address">${esc(data.address)}</div></div>${photo?`<img class="photo" src="${photo}">`:'<div class="photo"></div>'}</div>
  <h2>Student Profile</h2><div class="meta">Application No: ${esc(a.id)} &nbsp; | &nbsp; Date: ${esc(a.date)} &nbsp; | &nbsp; ${esc(a.type)}</div>
  ${fieldRows}
  <div class="signatures"><span>অভিভাবকের স্বাক্ষর</span><span>আবেদনকারীর স্বাক্ষর</span><span>পরিচালকের স্বাক্ষর</span></div>
  <div class="foot"> ${esc(data.name)} — ${esc(data.address)}</div>
- </div></div>
-</body></html>`;
+ </div></div></body></html>`;
 }
 function viewApplication(i){const a=data.applications[i];if(!a)return;const w=window.open('','_blank');if(!w)return alert('পপ-আপ অনুমতি দিন।');w.document.write(applicationDocument(a));w.document.close()}
 function printApplication(i){const a=data.applications[i];if(!a)return;const w=window.open('','_blank');if(!w)return alert('পপ-আপ অনুমতি দিন।');w.document.write(applicationDocument(a));w.document.close();w.onload=()=>w.print()}
@@ -523,4 +406,4 @@ function applyGoogleLanguage(lang){const combo=document.querySelector('.goog-te-
 function changeSiteLanguage(lang){localStorage.setItem('swapnanirLanguage',lang);if(lang==='bn'){const combo=document.querySelector('.goog-te-combo');if(combo){combo.value='bn';combo.dispatchEvent(new Event('change'))}else{document.cookie='googtrans=/bn/bn;path=/';location.reload()}return}if(!applyGoogleLanguage(lang)){setTimeout(()=>{if(!applyGoogleLanguage(lang))alert('অনুবাদ চালু করতে ইন্টারনেট সংযোগ প্রয়োজন। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।')},1200)}}
 function v(id){return document.getElementById(id)?.value||''}
 initializeSwapnanirStorage().then(async()=>{apply();document.documentElement.style.fontSize=(16*(Number(data.fontScale)||1))+'px';startLiveClock();initVisitorCounter();const {data:sessionData}=await supabaseClient.auth.getSession();if(isAdminUser(sessionData.session?.user)){await loadApplications();hideAll();document.getElementById('admin').classList.remove('hidden');const st=document.getElementById('cloudSaveStatus');if(st)st.textContent='Supabase সংযুক্ত — তথ্য সংরক্ষণ সফল হলে নিশ্চিত বার্তা দেখাবে।';renderAdmin()}}).catch(e=>{console.error('Storage initialization failed:',e);alert('Supabase থেকে ওয়েবসাইটের তথ্য পড়া যায়নি: '+e.message);apply();document.documentElement.style.fontSize=(16*(Number(data.fontScale)||1))+'px';startLiveClock();initVisitorCounter()});
-</script><script src="assets/swapnanir-enhancements.js"></script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script></body></html>
+</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script></body></html>
